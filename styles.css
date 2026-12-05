@@ -1,0 +1,251 @@
+/* colores estilo casio gris y verde lcd */
+:root {
+    --bg: hsl(0, 0%, 96%);
+    --cuerpo-calc: hsl(210, 5%, 68%);
+    --borde-calc: hsl(210, 6%, 28%);
+    --pantalla-bg: hsl(78, 16%, 56%);
+    --pantalla-txt: hsl(75, 18%, 14%);
+    --caja-hist: hsl(0, 0%, 100%);
+    --texto-ui: hsl(210, 10%, 16%);
+    --btn-num: hsl(210, 8%, 18%);
+    --btn-num-hover: hsl(210, 8%, 26%);
+    --btn-op: hsl(210, 7%, 28%);
+    --btn-op-hover: hsl(210, 7%, 36%);
+    --btn-clear: hsl(28, 92%, 52%);
+    --btn-clear-hover: hsl(28, 92%, 60%);
+    --item-bg: hsl(210, 10%, 93%);
+    }
+    
+    /* tema oscuro */
+    body.oscuro {
+    --bg: hsl(215, 18%, 11%);
+    --cuerpo-calc: hsl(215, 10%, 32%);
+    --borde-calc: hsl(215, 14%, 18%);
+    --pantalla-bg: hsl(78, 14%, 44%);
+    --pantalla-txt: hsl(75, 20%, 10%);
+    --caja-hist: hsl(215, 14%, 17%);
+    --texto-ui: hsl(0, 0%, 94%); 
+    --btn-num: hsl(215, 12%, 14%);
+    --btn-num-hover: hsl(215, 12%, 22%);
+    --btn-op: hsl(215, 10%, 24%);
+    --btn-op-hover: hsl(215, 10%, 32%);
+    --btn-clear: hsl(28, 88%, 48%);
+    --btn-clear-hover: hsl(28, 88%, 58%);
+    --item-bg: hsl(215, 12%, 23%);
+    }
+    
+    body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 20px;
+    background-color: var(--bg);
+    color: var(--texto-ui);
+    font-family: Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+    transition: background-color 0.25s ease color 0.25s ease;
+    }
+    
+    .top-bar {
+    width: 100%;
+    max-width: 780px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    }
+    
+    .top-bar h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    }
+    
+    .zona-principal {
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    max-width: 780px;
+    }
+    
+    #calculator {
+    background-color: var(--cuerpo-calc);
+    border: 3px solid var(--borde-calc);
+    border-radius: 16px;
+    max-width: 420px;
+    width: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+    }
+    
+    #display {
+    width: 100%;
+    padding: 16px 18px;
+    font-size: 3rem;
+    text-align: right;
+    border: 3px solid var(--borde-calc);
+    border-radius: 8px;
+    background-color: var(--pantalla-bg);
+    color: var(--pantalla-txt);
+    font-family: "Courier New", Courier, monospace;
+    font-weight: bold;
+    box-sizing: border-box;
+    margin-bottom: 14px;
+    }
+    
+    #keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    }
+    
+    #keys button {
+    width: 100%;
+    height: 68px;
+    border-radius: 12px;
+    border: 2px solid var(--borde-calc);
+    background-color: var(--btn-num);
+    color: hsl(0, 0%, 98%);
+    font-size: 1.6rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.1s ease background-color 0.2s ease;
+    }
+    
+    #keys button:hover {
+    background-color: var(--btn-num-hover);
+    }
+    
+    #keys button:active {
+    transform: scale(0.95);
+    }
+    
+    #keys .operator-btn {
+    background-color: var(--btn-op);
+    }
+    
+    #keys .operator-btn:hover {
+    background-color: var(--btn-op-hover);
+    }
+    
+    #keys .clear-btn {
+    background-color: var(--btn-clear);
+    color: hsl(0, 0%, 100%);
+    }
+    
+    #keys .clear-btn:hover {
+    background-color: var(--btn-clear-hover);
+    }
+    
+    /* panel historial a la derecha */
+    .caja-historial {
+    background-color: var(--caja-hist);
+    color: var(--texto-ui);
+    border-radius: 14px;
+    padding: 16px;
+    width: 280px;
+    max-height: 460px;
+    box-sizing: border-box;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+    
+    .fila-historial {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    }
+    
+    .fila-historial h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    }
+    
+    #btn-borrar-hist {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--btn-clear);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.15s ease background-color 0.2s ease;
+    }
+    
+    #btn-borrar-hist:hover {
+    background-color: var(--btn-clear-hover);
+    transform: scale(1.03);
+    }
+    
+    #lista-hist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    max-height: 370px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    }
+    
+    #lista-hist li {
+    background-color: var(--item-bg);
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    word-break: break-all;
+    }
+    
+    /* boton fijo esquina inferior izquierda */
+    #btn-tema {
+    position: fixed;
+    left: 18px;
+    bottom: 18px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--btn-op);
+    color: white;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    transition: transform 0.15s ease background-color 0.2s ease;
+    }
+    
+    #btn-tema:hover {
+    background-color: var(--btn-op-hover);
+    transform: scale(1.04);
+    }
+    
+    @media (max-width: 720px) {
+    .zona-principal {
+    flex-direction: column;
+    align-items: center;
+    }
+    
+    .caja-historial {
+    width: 100%;
+    max-width: 420px;
+    }
+    
+    #display {
+    font-size: 2.3rem;
+    }
+    
+    #keys button {
+    height: 58px;
+    font-size: 1.35rem;
+    }
+    
+    #btn-tema {
+    position: static;
+    align-self: flex-start;
+    }
+    }

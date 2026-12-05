@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top-bar">
+<h1>Calculadora</h1>
+</header>
+
+<main class="zona-principal">
+<section id="calculator" aria-label="Calculadora">
+<input type="text" id="display" readonly>
+<div id="keys">
+<button onclick="clearDisplay()" class="clear-btn">AC</button>
+<button onclick="delLast()" class="operator-btn">DEL</button>
+<button onclick="appendToDisplay('%')" class="operator-btn">%</button>
+<button onclick="appendToDisplay('/')" class="operator-btn">/</button>
+<button onclick="appendToDisplay('7')">7</button>
+<button onclick="appendToDisplay('8')">8</button>
+<button onclick="appendToDisplay('9')">9</button>
+<button onclick="appendToDisplay('*')" class="operator-btn">*</button>
+<button onclick="appendToDisplay('4')">4</button>
+<button onclick="appendToDisplay('5')">5</button>
+<button onclick="appendToDisplay('6')">6</button>
+<button onclick="appendToDisplay('-')" class="operator-btn">-</button>
+<button onclick="appendToDisplay('1')">1</button>
+<button onclick="appendToDisplay('2')">2</button>
+<button onclick="appendToDisplay('3')">3</button>
+<button onclick="appendToDisplay('+')" class="operator-btn">+</button>
+<button onclick="appendToDisplay('00')">00</button>
+<button onclick="appendToDisplay('0')">0</button>
+<button onclick="appendToDisplay('.')">.</button>
+<button onclick="calculate()" class="operator-btn">=</button>
+</div>
+</section>
+
+<!-- historial a la derecha -->
+<aside class="caja-historial">
+<div class="fila-historial">
+<h2>Historial</h2>
+<button id="btn-borrar-hist" type="button">Borrar</button>
+</div>
+<ul id="lista-hist"></ul>
+</aside>
+</main>
+
+<!-- boton fijo abajo a la izquierda -->
+<button id="btn-tema" type="button">Modo Oscuro</button>
+
+<script src="script.js"></script>
+</body>
+</html> 
